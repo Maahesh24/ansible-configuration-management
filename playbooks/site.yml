@@ -1,0 +1,12 @@
+---
+# Main playbook - applies baseline + webserver config to lab hosts.
+# Learning project: preview with --check --diff before applying.
+- name: Configure web servers
+  hosts: webservers
+  become: true
+  vars:
+    site_title: "Hello from Ansible"
+    site_owner: "Mahesh Potdar"
+  roles:
+    - common
+    - webserver
