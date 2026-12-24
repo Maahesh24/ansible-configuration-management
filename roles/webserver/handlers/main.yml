@@ -1,0 +1,12 @@
+---
+# Handlers run only when notified by a changed task
+- name: Restart nginx
+  ansible.builtin.service:
+    name: nginx
+    state: restarted
+
+
+
+
+
+
