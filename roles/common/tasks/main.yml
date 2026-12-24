@@ -1,0 +1,16 @@
+---
+# Common baseline for every lab host (idempotent)
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install baseline tools
+  ansible.builtin.apt:
+    name: [curl, git, vim, htop, unzip]
+    state: present
+
+- name: Set timezone
+  community.general.timezone:
+    name: Asia/Kolkata
+  ignore_errors: true
